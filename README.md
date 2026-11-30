@@ -1,5 +1,7 @@
 # Web Auditor MCP Server
 
+[![mcp-web-auditor MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/stickno/mcp-web-auditor/badges/card.svg)](https://glama.ai/mcp/servers/stickno/mcp-web-auditor)
+
 A lightweight Model Context Protocol (MCP) server that enables Claude and other AI assistants to audit any webpage for response speed, core SEO tags, OpenGraph metadata, image accessibility, and broken links.
 
 ## Features
@@ -9,7 +11,7 @@ A lightweight Model Context Protocol (MCP) server that enables Claude and other 
 ## Installation
 
 ```bash
-git clone https://github.com
+git clone https://github.com/stickno/mcp-web-auditor.git
 cd mcp-web-auditor
 pip install -r requirements.txt
 ```
