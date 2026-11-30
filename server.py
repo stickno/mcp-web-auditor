@@ -86,5 +86,9 @@ async def check_broken_links(url: str, max_links: int = 10) -> dict:
     except Exception as e:
         return {"error": f"Bağlantılar taranamadı: {str(e)}"}
 
-if __name__ == "__main__":
+def main():
     mcp.run()
+
+if __name__ == "__main__":
+    main()
+
