@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mcp-web-auditor"
-version = "0.1.0"
-description = "A lightweight MCP server for auditing webpage response speed, SEO tags, OpenGraph metadata, accessibility, and broken links."
+version = "0.2.0"
+description = "A lightweight MCP server for auditing webpage SEO, security headers, broken links, accessibility, and /llms.txt AI readiness."
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
