@@ -6,12 +6,15 @@ from mcp.server.fastmcp import FastMCP
 
 mcp = FastMCP("Web Auditor")
 
+def _normalize_url(url: str) -> str:
+    if not url.startswith(("http://", "https://")):
+        return f"https://{url}"
+    return url
+
 @mcp.tool()
 async def audit_webpage(url: str) -> dict:
     """Bir web sayfasının hızını, SEO etiketlerini, OpenGraph verilerini ve erişilebilirliğini analiz eder."""
-    if not url.startswith(("http://", "https://")):
-        url = f"https://{url}"
-
+    url = _normalize_url(url)
     start_time = time.perf_counter()
     try:
         async with httpx.AsyncClient(follow_redirects=True, timeout=10.0) as client:
@@ -55,9 +58,7 @@ async def audit_webpage(url: str) -> dict:
 @mcp.tool()
 async def check_broken_links(url: str, max_links: int = 10) -> dict:
     """Sayfadaki dış ve iç bağlantıları tarayarak kırık (404/500) linkleri tespit eder."""
-    if not url.startswith(("http://", "https://")):
-        url = f"https://{url}"
-
+    url = _normalize_url(url)
     try:
         async with httpx.AsyncClient(follow_redirects=True, timeout=10.0) as client:
             response = await client.get(url)
@@ -86,9 +87,58 @@ async def check_broken_links(url: str, max_links: int = 10) -> dict:
     except Exception as e:
         return {"error": f"Bağlantılar taranamadı: {str(e)}"}
 
+@mcp.tool()
+async def audit_security_headers(url: str) -> dict:
+    """Web sitesinin HTTPS ve kritik HTTP güvenlik başlıklarını (HSTS, CSP, X-Frame-Options) denetler."""
+    url = _normalize_url(url)
+    try:
+        async with httpx.AsyncClient(follow_redirects=True, timeout=10.0) as client:
+            response = await client.get(url)
+            headers = {k.lower(): v for k, v in response.headers.items()}
+            security_checks = {
+                "strict-transport-security": "strict-transport-security" in headers,
+                "content-security-policy": "content-security-policy" in headers,
+                "x-frame-options": "x-frame-options" in headers,
+                "x-content-type-options": "x-content-type-options" in headers,
+                "referrer-policy": "referrer-policy" in headers,
+            }
+            passed = sum(1 for v in security_checks.values() if v)
+            return {
+                "url": str(response.url),
+                "is_https": str(response.url).startswith("https://"),
+                "security_score": f"{passed}/5",
+                "headers_present": security_checks,
+            }
+    except Exception as e:
+        return {"error": f"Güvenlik başlıkları okunamadı: {str(e)}"}
+
+@mcp.tool()
+async def check_ai_readiness(url: str) -> dict:
+    """Sitenin robots.txt, sitemap.xml ve yeni AI standardı olan /llms.txt dosyalarını denetler."""
+    url = _normalize_url(url)
+    parsed = urlparse(url)
+    base_url = f"{parsed.scheme}://{parsed.netloc}"
+    targets = {
+        "robots_txt": f"{base_url}/robots.txt",
+        "sitemap_xml": f"{base_url}/sitemap.xml",
+        "llms_txt": f"{base_url}/llms.txt",
+    }
+    results = {}
+    async with httpx.AsyncClient(follow_redirects=True, timeout=8.0) as client:
+        for name, target_url in targets.items():
+            try:
+                res = await client.get(target_url)
+                results[name] = {
+                    "exists": res.status_code == 200,
+                    "status_code": res.status_code,
+                    "url": target_url,
+                }
+            except Exception:
+                results[name] = {"exists": False, "status_code": "unreachable", "url": target_url}
+    return {"base_url": base_url, "ai_and_crawler_files": results}
+
 def main():
     mcp.run()
 
 if __name__ == "__main__":
     main()
-
