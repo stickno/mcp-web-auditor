@@ -6,6 +6,7 @@
 
 [![mcp-web-auditor MCP server](https://glama.ai)](https://glama.ai)
 
+
 A lightweight Model Context Protocol (MCP) server that enables **Claude Desktop**, **Claude Code**, **Cursor**, and other AI assistants to audit any webpage for response speed, core SEO tags, security headers, broken links, accessibility, and `/llms.txt` AI readiness.
 
 ## Features
