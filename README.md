@@ -93,4 +93,3 @@ When you ask Claude *"Audit https://example.com for SEO and performance"*, the t
 
 ## License
 MIT
- 
