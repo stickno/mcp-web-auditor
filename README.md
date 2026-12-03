@@ -4,7 +4,7 @@
 [![PyPI Downloads](https://pepy.tech)](https://pepy.tech)
 [![License: MIT](https://shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-[![mcp-web-auditor MCP server](https://glama.ai)](https://glama.ai)
+[![mcp-web-auditor MCP server](https://glama.ai/mcp/servers/@stickno/mcp-web-auditor/badge)](https://glama.ai/mcp/servers/@stickno/mcp-web-auditor)
 
 
 A lightweight Model Context Protocol (MCP) server that enables **Claude Desktop**, **Claude Code**, **Cursor**, and other AI assistants to audit any webpage for response speed, core SEO tags, security headers, broken links, accessibility, and `/llms.txt` AI readiness.
