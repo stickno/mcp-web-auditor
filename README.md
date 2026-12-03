@@ -1,7 +1,7 @@
 # Web Auditor MCP Server
 
 [![PyPI version](https://shields.io/pypi/v/mcp-web-auditor)](https://pypi.org/project/mcp-web-auditor/)
-[![PyPI Downloads](https://shields.io)](https://pepy.tech)
+<a href="https://pepy.tech"><img src="https://shields.io" alt="PyPI Downloads"></a>
 [![License: MIT](https://shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 [![mcp-web-auditor MCP server](https://glama.ai/mcp/servers/@stickno/mcp-web-auditor/badge)](https://glama.ai/mcp/servers/@stickno/mcp-web-auditor)
