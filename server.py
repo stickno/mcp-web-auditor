@@ -321,7 +321,25 @@ def comprehensive_audit_prompt(url: str) -> str:
         "If `/llms.txt` is missing, call `generate_llms_txt` and include the ready-to-use file at the end."
     )
 
+@mcp.prompt()
+def seo_security_report(url: str) -> str:
+    """Run a focused SEO metadata and HTTP security headers audit with actionable fixes."""
+    return (
+        f"Call `audit_webpage` and `audit_security_headers` on {url}. "
+        "List every missing SEO tag, accessibility issue, and missing HTTP security header, "
+        "then provide exact HTML meta tags and server configuration headers to fix them."
+    )
 
+
+@mcp.resource("auditor://checklist/standards")
+def get_audit_standards() -> str:
+    """Reference checklist of SEO, HTTP security headers, and /llms.txt standards used by Web Auditor."""
+    return (
+        "# Web Auditor Standards Checklist\n"
+        "- **SEO:** Title (50-60 chars), Meta Description (120-160 chars), Single H1, Canonical URL, Viewport, OpenGraph, Schema.org JSON-LD.\n"
+        "- **Security Headers:** HTTPS, Strict-Transport-Security (HSTS), Content-Security-Policy (CSP), X-Frame-Options, X-Content-Type-Options, Referrer-Policy.\n"
+        "- **AI Readiness:** /robots.txt (allowing ClaudeBot & Anthropic-AI), /sitemap.xml, and /llms.txt.\n"
+    )
 def main():
     mcp.run()
 
