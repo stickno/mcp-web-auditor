@@ -10,10 +10,13 @@
 A lightweight Model Context Protocol (MCP) server that enables **Claude Desktop**, **Claude Code**, **Cursor**, and other AI assistants to audit any webpage for response speed, core SEO tags, security headers, broken links, accessibility, and `/llms.txt` AI readiness.
 
 ## Features
-- **Webpage Audit (`audit_webpage`):** Checks HTTP status, response time (ms), page title, meta description, H1 headings, OpenGraph tags (`og:title`, `og:image`), and missing image `alt` attributes.
-- **Broken Link Scanner (`check_broken_links`):** Crawls internal and external links on a webpage to detect `404`/`500` or unreachable URLs.
-- **Security Headers Audit (`audit_security_headers`):** Inspects HTTPS enforcement and essential HTTP security headers (`HSTS`, `CSP`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`) with an overall security score.
-- **AI & Crawler Readiness (`check_ai_readiness`):** Verifies the availability of `/robots.txt`, `/sitemap.xml`, and the `/llms.txt` standard for AI agents.
+- **Full Site Audit (`full_site_audit`):** Runs parallel SEO, security, and AI-readiness checks to compute a 0–100 health score.
+- **Webpage Audit (`audit_webpage`):** Measures response latency (ms), HTML weight (KB), SEO metadata, canonical/viewport tags, Schema.org JSON-LD, and image `alt` coverage.
+- **Parallel Broken Link Scanner (`check_broken_links`):** Concurrently checks up to 25 links via `asyncio` to detect `404`/`500` or unreachable URLs.
+- **Security Headers Audit (`audit_security_headers`):** Verifies HTTPS and 5 core HTTP security headers with an overall score.
+- **AI & Crawler Readiness (`check_ai_readiness`):** Checks `/robots.txt` (including `ClaudeBot`, `Anthropic-AI`, and `GPTBot` rules), `/sitemap.xml`, and `/llms.txt`.
+- **Auto `/llms.txt` Generator (`generate_llms_txt`):** Builds a ready-to-deploy `/llms.txt` file from any webpage's metadata and internal links.
+- **Built-in MCP Prompt (`comprehensive_audit_prompt`):** Ready-to-run executive audit template inside Claude.
 
 ---
 
