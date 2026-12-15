@@ -20,6 +20,7 @@ def _mock_response(status_code=200, text="", headers=None, url="https://example.
     response = MagicMock(spec=httpx.Response)
     response.status_code = status_code
     response.text = text
+    response.content = text.encode("utf-8")
     response.headers = headers or {}
     response.url = httpx.URL(url)
     response.raise_for_status = MagicMock()
@@ -49,6 +50,7 @@ def test_audit_webpage():
         result = asyncio.run(audit_webpage("example.com"))
 
     assert result["status_code"] == 200
+    assert result["page_size_kb"] == round(len(html.encode("utf-8")) / 1024, 2)
     assert result["seo"]["title"] == "Test Page"
     assert result["seo"]["meta_description"] == "A sample page description"
     assert result["seo"]["h1_count"] == 1

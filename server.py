@@ -42,6 +42,7 @@ async def audit_webpage(url: str) -> dict:
         "url": str(response.url),
         "status_code": response.status_code,
         "response_time_ms": load_time_ms,
+        "page_size_kb": round(len(response.content) / 1024, 2),
         "seo": {
             "title": title,
             "title_length": len(title) if title != "Missing" else 0,
