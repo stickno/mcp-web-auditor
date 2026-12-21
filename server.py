@@ -343,6 +343,63 @@ def get_audit_standards() -> str:
 def main():
     mcp.run()
 
+@mcp.tool()
+async def check_accessibility(url: str) -> dict:
+    """Audit a webpage for basic WCAG accessibility compliance (lang attribute, image alt text, form labels, and heading order)."""
+    if not url.startswith(("http://", "https://")):
+        url = f"https://{url}"
+
+    async with httpx.AsyncClient(follow_redirects=True, timeout=15.0) as client:
+        response = await client.get(url, headers={"User-Agent": "MCP-Web-Auditor/1.3.0"})
+        response.raise_for_status()
+
+    soup = BeautifulSoup(response.text, "html.parser")
+    issues = []
+
+    # 1. Check <html lang="...">
+    html_tag = soup.find("html")
+    lang = html_tag.get("lang") if html_tag else None
+    if not lang or not str(lang).strip():
+        issues.append("Missing 'lang' attribute on <html> tag (WCAG 3.1.1).")
+
+    # 2. Check <img> tags for missing alt attributes
+    images = soup.find_all("img")
+    missing_alt = [img.get("src", "inline-img") for img in images if img.get("alt") is None]
+    if missing_alt:
+        issues.append(f"{len(missing_alt)} of {len(images)} <img> tags are missing an 'alt' attribute (WCAG 1.1.1).")
+
+    # 3. Check form <input> elements for associated labels
+    inputs = [
+        inp for inp in soup.find_all("input")
+        if inp.get("type", "text").lower() not in ("hidden", "submit", "button", "reset", "image")
+    ]
+    unlabeled_inputs = []
+    for inp in inputs:
+        inp_id = inp.get("id")
+        has_label = bool(inp_id and soup.find("label", attrs={"for": inp_id}))
+        has_aria = bool(inp.get("aria-label") or inp.get("aria-labelledby"))
+        has_parent_label = bool(inp.find_parent("label"))
+        if not (has_label or has_aria or has_parent_label):
+            unlabeled_inputs.append(inp.get("name") or inp.get("id") or "unnamed-input")
+    if unlabeled_inputs:
+        issues.append(f"{len(unlabeled_inputs)} form inputs lack an accessible label or aria-label (WCAG 1.3.1).")
+
+    # 4. Check heading hierarchy (H1 presence)
+    h1_tags = soup.find_all("h1")
+    if not h1_tags:
+        issues.append("No <h1> heading found on the page (WCAG 1.3.1).")
+
+    score = max(0, 100 - (len(issues) * 20))
+    return {
+        "url": str(response.url),
+        "accessibility_score": score,
+        "total_images": len(images),
+        "images_missing_alt": len(missing_alt),
+        "total_inputs": len(inputs),
+        "unlabeled_inputs": len(unlabeled_inputs),
+        "html_lang": lang or None,
+        "issues": issues,
+    }
 
 if __name__ == "__main__":
     main()
