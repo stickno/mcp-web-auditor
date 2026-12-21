@@ -70,6 +70,15 @@ pip install -r requirements.txt
 ---
 
 ## Example Output (`audit_webpage`)
+### Sample `full_site_audit` Executive Summary in Claude Code
+
+    Site Health Score: 82 / 100
+    - Latency & Status: 200 OK (138 ms, 24.6 KB HTML)
+    - SEO & Metadata: Title, Meta Description, H1, Canonical, OpenGraph present
+    - Security Headers: 4/5 passed (Missing: Content-Security-Policy)
+    - Broken Links: 0 broken out of 18 internal/external links checked
+    - AI Crawler Readiness: /robots.txt allows ClaudeBot; /llms.txt missing (ready to generate via generate_llms_txt)
+### Sample `full_site_audit` Executive Summary in Claude Code
 
 When you ask Claude *"Audit https://example.com for SEO and performance"*, the tool returns structured data like this:
 
