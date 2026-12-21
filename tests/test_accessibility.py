@@ -1,11 +1,10 @@
-import pytest
+import asyncio
 import httpx
 from unittest.mock import AsyncMock, patch
 from server import check_accessibility
 
 
-@pytest.mark.asyncio
-async def test_check_accessibility_detects_issues():
+def test_check_accessibility_detects_issues():
     sample_html = """
     <html>
       <body>
@@ -21,7 +20,7 @@ async def test_check_accessibility_detects_issues():
     )
 
     with patch("httpx.AsyncClient.get", new=AsyncMock(return_value=mock_response)):
-        result = await check_accessibility("https://example.com")
+        result = asyncio.run(check_accessibility("https://example.com"))
 
     assert result["accessibility_score"] < 100
     assert result["images_missing_alt"] == 1
