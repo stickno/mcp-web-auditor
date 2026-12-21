@@ -23,6 +23,8 @@ A lightweight Model Context Protocol (MCP) server that enables **Claude Desktop*
 ## Quick Start
 
 ### 1. Claude Code (CLI)
+### Native Claude Code Skill (`/web-audit`)
+This repository includes a built-in Claude Code Skill at `.claude/skills/web-audit/SKILL.md`. Once cloned or installed into your project, type `/web-audit https://example.com` inside Claude Code to run an automated executive SEO, security, and `/llms.txt` readiness audit.
 Run this single command in your terminal:
 ```bash
 claude mcp add web-auditor -- uvx mcp-web-auditor
